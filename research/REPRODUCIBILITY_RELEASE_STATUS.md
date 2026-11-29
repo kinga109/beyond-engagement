@@ -1,37 +1,58 @@
 # Reproducibility Release Status
 
-Last checked: 2026-11-24
+Last checked: 2026-11-29
 
-## Publicly available now
-- Research report, milestone summary, experiment log, claims and limitations, reviewer packet, project overview, and static demo.
-- Reviewer response tracker and independent-review findings template.
+## Public raw archive release
 
-## Original raw archive release: incomplete
-The original ZIPs remain unchanged in the project file library. No public GitHub Release assets are currently published (the repository Releases endpoint returned an empty list on 2026-11-24). Therefore no public raw-archive download URLs are available yet.
+The V5-series archive release is publicly published:
+- Release: https://github.com/kinga109/beyond-engagement/releases/tag/research-archives-2026-11-27
+- Tag: `research-archives-2026-11-27`
+- Published: 2026-11-27
+- Assets: 33 total — 31 original V5-series ZIP packages, one SHA-256 source manifest, and one PowerShell verification script.
+- The 31 ZIP packages cover V5.5 and V5.7–V5.30. The package count is not a count of independent experiments; the collection includes audit, calibration-pilot and milestone-bundle material.
 
-## Completed source-archive verification (V5.26–V5.30)
-- Exact original archive bytes materialized and SHA-256 calculated for V5.26, V5.27, V5.28, V5.29, and V5.30.
-- All five passed local ZIP integrity testing (`unzip -t`).
-- Hashes and source file sizes are published in `SHA256SUMS_SOURCE_V5_26_V5_30.txt`.
-- This is not a complete V5.5–V5.30 archive manifest.
-- No independent download comparison has occurred because the public binary assets are not uploaded.
+## Source and upload digest checks
+
+- The 31 local source ZIPs were previously verified against the source SHA-256 manifest and passed ZIP archive integrity checks.
+- GitHub's release API reports a SHA-256 digest for each uploaded release asset.
+- On 2026-11-29, all 31 GitHub-reported ZIP asset digests were compared with the 31 source-manifest entries: 31/31 matched, with no missing or unexpected ZIP asset names.
+- This is a server-reported upload-digest comparison. It is not a substitute for separately downloading the public assets and calculating SHA-256 on the downloaded bytes.
+- Independent separate-download verification remains pending until the public assets have been downloaded into a fresh folder and checked with `Verify-BE-Downloads.ps1`.
+
+## Archive scope caveats
+
+- V5.5 is a reconstructed analysis package, not the original raw workspace.
+- No V5.6 ZIP was located in the available project-library inventory.
+- Some packages are supporting audits, calibration pilots or milestone bundles, rather than standalone experiments.
+- Consult the archive inventory and reproduction-readiness matrix before deciding what can be rerun.
 
 ## Reproduction documentation
-`REPRODUCING_V5_26_TO_V5_30.md` documents the available run commands and core dependencies. Exact version pins and clean-environment reruns remain outstanding.
+
+`REPRODUCING_V5_26_TO_V5_30.md` provides provisional commands and core dependency guidance for V5.26–V5.30. It is not a complete reproduction guide for all 31 packages.
+
+Outstanding work:
+- inspect every archive's README, runner, imports and embedded dependency specifications;
+- pin exact dependencies per runnable milestone where recoverable;
+- document packages that lack standalone runners;
+- run clean-environment reproductions and record exact commands, versions, outputs and failures.
+
+A successful computational rerun establishes reproducibility only in the documented environment. These are synthetic offline experiments, not real teen data, human evaluation or production-platform evidence.
 
 ## Release checklist
-- [x] Verify five original source ZIPs locally without modifying them
-- [x] Calculate outer-archive SHA-256 for V5.26–V5.30
-- [x] Publish source hashes and provisional reproduction instructions
-- [ ] Identify and hash every original milestone ZIP from V5.5 through V5.30
-- [ ] Upload original archives to a public release host
-- [ ] Publish direct asset URLs
-- [ ] Independently download every public asset and compare SHA-256
-- [ ] Pin dependencies per milestone and perform clean-environment reruns
-- [ ] Update the six reviewers with the final downloadable artifact links
 
-## Upload limitation
-The available connected GitHub actions in this session support repository text and read operations, but do not expose GitHub Release creation or binary release-asset upload. The public repository's Releases endpoint currently contains no releases. I will not claim that binary release publication or independent download verification is complete until the actual upload and separate download test succeed.
+- [x] Identify 31 V5-series ZIP packages in the available project library
+- [x] Preserve original ZIP bytes and verify local ZIP integrity
+- [x] Calculate source SHA-256 checksums for all 31 packages
+- [x] Publish the 31 original ZIPs as public GitHub Release assets
+- [x] Publish a source checksum manifest and PowerShell verification script as release assets
+- [x] Compare GitHub-reported SHA-256 asset digests with all 31 source-manifest entries (31/31 matched)
+- [ ] Separately download all 31 public assets and hash the downloaded bytes
+- [ ] Complete per-package dependency pins and clean-environment reproduction records
+- [ ] Send the final release link and verified-download status to the six invited reviewers
+- [ ] Record substantive expert responses, declines and criticisms if received
+- [ ] Publish the independent-review findings report after actual feedback is received
+- [ ] Publish a change log tied to actual reviewer feedback and resulting commits
 
 ## Reviewer response boundary
-Six invitations were sent on 2026-11-23. On 2026-11-24, one automatic acknowledgement from Prof. Alexis Hiniker was received. It says the sender receives more email than they can respond to; it is not a substantive review and does not explicitly state a project-specific decline. No substantive criticism has been received as of this check.
+
+Six invitations were sent on 2026-11-23. The latest Gmail check on 2026-11-29 found only the previously received automatic acknowledgement from Prof. Alexis Hiniker. It is not a substantive review or project-specific decline. No substantive criticism or explicit decline has been confirmed. Weekly response monitoring remains enabled.
