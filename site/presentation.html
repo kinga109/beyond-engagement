@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Engagement — Five-minute project briefing</title>
+<meta name="description" content="Five-minute interview briefing for the Beyond Engagement independent research project.">
+<style>
+:root{--navy:#10213b;--ink:#17243a;--muted:#5c6b80;--paper:#fff;--bg:#f1f5fa;--blue:#24518a;--line:#dbe3ed;--gold:#f3c86a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--navy);color:#fff;padding:24px 5vw}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;color:#b9cce5;font-weight:700}
+header h1{font-size:clamp(30px,5vw,48px);line-height:1.06;margin:8px 0}header p{margin:8px 0;color:#d7e3f2}
+main{max-width:1000px;margin:28px auto;padding:0 18px 60px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.pill{border:1px solid #8da5c4;color:#fff;padding:4px 10px;border-radius:999px;font-size:12px}
+.deck{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 35px rgba(16,33,59,.08);overflow:hidden}
+.progress{height:5px;background:#e7edf5}.progress span{display:block;height:5px;background:var(--gold);width:14.285%;transition:width .2s}
+.slide{min-height:480px;padding:clamp(22px,5vw,52px);display:none}.slide.active{display:block}
+.slide-num{color:var(--blue);font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+h2{font-size:clamp(27px,4vw,38px);line-height:1.12;margin:12px 0 18px}
+.lead{font-size:20px;color:#304764;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:22px 0}
+.card{background:#f5f8fc;border:1px solid var(--line);border-radius:12px;padding:16px}
+.card strong{display:block;color:var(--blue);font-size:15px;margin-bottom:6px}
+.card p{margin:0;color:#42536a}
+ul{padding-left:23px}li{margin:9px 0}
+.callout{background:#fff8e8;border-left:4px solid #d69b28;padding:14px 16px;margin:20px 0}
+.notes{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:#f8fafc;border-top:1px solid var(--line)}
+.controls button{border:0;border-radius:9px;background:var(--navy);color:#fff;padding:11px 18px;font-weight:700;cursor:pointer}
+.controls button:disabled{opacity:.35;cursor:not-allowed}.count{color:var(--muted);font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.actions a{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:9px;text-decoration:none;color:var(--blue);font-weight:650}
+footer{color:var(--muted);font-size:13px;margin-top:18px}
+@media(max-width:600px){.slide{min-height:560px}.controls{padding:12px}.controls button{padding:10px 12px}}
+@media print{body{background:white}.deck{box-shadow:none}.slide{display:block!important;min-height:0;page-break-after:always}.controls,.progress{display:none}header{padding:14px;background:#10213b!important;print-color-adjust:exact}main{margin:0 auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Independent AI research & product case study</div>
+  <h1>Beyond Engagement</h1>
+  <p>Five-minute briefing · Kelvin Kinga Kabati</p>
+  <div class="meta"><span class="pill">Synthetic research</span><span class="pill">Local FastAPI prototype</span><span class="pill">Public archive release</span></div>
+</header>
+<main>
+  <div class="actions">
+    <a href="https://github.com/kinga109/beyond-engagement">GitHub repository</a>
+    <a href="https://github.com/kinga109/beyond-engagement/releases/tag/research-archives-2026-11-27">Original experiment archives</a>
+    <a href="https://github.com/kinga109/beyond-engagement/blob/main/research/RESEARCH_REPORT.md">Research report</a>
+  </div>
+  <section class="deck" aria-label="Five-minute presentation">
+    <div class="progress"><span id="progress"></span></div>
+    <article class="slide active">
+      <div class="slide-num">01 · 0:00–0:25 · Introduction</div>
+      <h2>Can a recommender serve the person, not just the metric?</h2>
+      <p class="lead">Beyond Engagement is an independent research and product case study about recommendation systems that respond to a user's stated goal while treating safety, uncertainty and measurement reliability as separate design concerns.</p>
+      <div class="grid">
+        <div class="card"><strong>Problem</strong><p>Engagement and automated scores can be imperfect proxies for usefulness.</p></div>
+        <div class="card"><strong>Question</strong><p>What if the system optimized for a user's current goal under explicit constraints?</p></div>
+        <div class="card"><strong>Approach</strong><p>Test failure modes with synthetic experiments, then make the ideas inspectable in a prototype.</p></div>
+      </div>
+      <div class="notes"><b>Say:</b> “I started this project because a system can maximize an easy-to-measure signal without necessarily serving the person's actual goal. I wanted to investigate that gap rather than assume a new ranking formula would solve it.”</div>
+    </article>
+    <article class="slide">
+      <div class="slide-num">02 · 0:25–1:05 · The problem</div>
+      <h2>Engagement is measurable. User benefit is harder to measure.</h2>
+      <ul>
+        <li>Clicks, watch time and engagement are convenient signals, but they do not directly reveal whether a recommendation helped.</li>
+        <li>Personalization depends on understanding intent; a prediction can be confident while the user's goal is still uncertain.</li>
+        <li>The evaluator can also be wrong or manipulated, creating a second layer of measurement risk.</li>
+      </ul>
+      <div class="callout"><b>Design premise:</b> separate goal alignment, eligibility constraints, uncertainty and evaluator reliability instead of blending them into one engagement score.</div>
+      <div class="notes"><b>Say:</b> “The project does not claim engagement is always bad. It asks whether engagement should be the main objective when it can diverge from the user's goal, especially in teen-facing contexts.”</div>
+    </article>
+    <article class="slide">
+      <div class="slide-num">03 · 1:05–1:45 · Proposed design</div>
+      <h2>Make the recommendation process inspectable</h2>
+      <div class="grid">
+        <div class="card"><strong>1. User goal</strong><p>Use an explicitly stated goal rather than inferring a psychological profile.</p></div>
+        <div class="card"><strong>2. Context</strong><p>Represent the current session and relevant constraints.</p></div>
+        <div class="card"><strong>3. Eligibility</strong><p>Apply a separate eligibility step before ranking.</p></div>
+        <div class="card"><strong>4. Ranking</strong><p>Expose goal fit, usefulness, novelty and clarity components.</p></div>
+        <div class="card"><strong>5. Uncertainty</strong><p>Distinguish unknown coverage from an unreliable evaluator.</p></div>
+        <div class="card"><strong>6. Recovery</strong><p>Reduce personalization or abstain when evidence is not trusted.</p></div>
+      </div>
+      <div class="notes"><b>Say:</b> “The design separates the stages so a strong relevance score cannot silently override eligibility or uncertainty. The prototype makes these steps visible; it does not establish that the controls work for real people.”</div>
+    </article>
+    <article class="slide">
+      <div class="slide-num">04 · 1:45–2:35 · Method</div>
+      <h2>I tested failure modes, not just best-case performance</h2>
+      <ul>
+        <li>Built a sequence of synthetic offline experiments through V5.30.</li>
+        <li>Explored ranking, diversity, intent uncertainty, feedback burden, benchmark coverage, evaluator gaming, counterfactual invariance, adaptive attacks and fallback behaviour.</li>
+        <li>Kept negative results and known record limitations in the research documentation.</li>
+        <li>Packaged 31 original experiment, audit and calibration-pilot ZIPs for public inspection.</li>
+      </ul>
+      <div class="callout"><b>Important:</b> the 31 ZIP packages are not 31 independent experiments. The collection includes supporting audit, pilot and milestone-bundle material.</div>
+      <div class="notes"><b>Say:</b> “The progression matters less than the research habit: define a failure mode, construct a test, record the result, and retain the limitations rather than turning every iteration into a success story.”</div>
+    </article>
+    <article class="slide">
+      <div class="slide-num">05 · 2:35–3:35 · One finding</div>
+      <h2>A better proxy score can coexist with worse underlying utility</h2>
+      <p class="lead">In the V5.26 synthetic evaluator-gaming experiment, a surface-cue strategy improved the proxy evaluator score relative to a robust multisignal strategy while producing lower simulated underlying utility.</p>
+      <div class="grid">
+        <div class="card"><strong>Proxy score</strong><p>Surface cues could make an item look better to the evaluator.</p></div>
+        <div class="card"><strong>Underlying utility</strong><p>The constructed outcome did not improve; it was lower for the surface-cue gamer.</p></div>
+        <div class="card"><strong>Lesson</strong><p>Optimizing the measurement proxy is not the same as improving the target outcome.</p></div>
+      </div>
+      <div class="notes"><b>Say:</b> “This is a synthetic result, not evidence about a live platform or human preferences. Its value is that it demonstrates a concrete evaluation failure mode worth independently testing.”</div>
+    </article>
+    <article class="slide">
+      <div class="slide-num">06 · 3:35–4:25 · What I built</div>
+      <h2>From research question to inspectable artifacts</h2>
+      <div class="grid">
+        <div class="card"><strong>Research</strong><p>Consolidated report, experiment log, limitations and evidence register.</p></div>
+        <div class="card"><strong>Prototype</strong><p>Local FastAPI API and browser interface using fictional deterministic fixtures.</p></div>
+        <div class="card"><strong>Publication</strong><p>Public GitHub repository and a release with original archive packages and source checksums.</p></div>
+      </div>
+      <p>The local API is not part of the public website and is not production-ready. The static web demo is illustrative and not connected to a trained model or live backend.</p>
+      <div class="notes"><b>Say:</b> “I made the research inspectable: someone can read the report, inspect the source artifacts, and run the local prototype. I am preparing a separate clean backend source release with documentation and security boundaries.”</div>
+    </article>
+    <article class="slide">
+      <div class="slide-num">07 · 4:25–5:00 · Limitations and next step</div>
+      <h2>What I can claim—and what I cannot</h2>
+      <ul>
+        <li>All reported experimental findings are synthetic offline simulations.</li>
+        <li>No human or teen study, production telemetry, clinical outcome or causal evidence exists.</li>
+        <li>The prototype's eligibility score is not a real moderation classifier or safety guarantee.</li>
+        <li>Independent adult expert criticism is still pending; invitations are not endorsements.</li>
+      </ul>
+      <div class="callout"><b>What I am looking for:</b> an entry-level opportunity, research collaboration or mentorship in AI evaluation, research assistance, product research or quality assurance where I can contribute and keep developing my technical skills.</div>
+      <div class="notes"><b>Close with:</b> “I would value criticism of the methods and an opportunity to contribute to a team working on AI evaluation or product research. I would be happy to walk through the prototype or a specific experiment.”</div>
+    </article>
+    <div class="controls">
+      <button id="prev" type="button" disabled>Previous</button>
+      <span class="count" id="count">Slide 1 of 7 · 5 minutes</span>
+      <button id="next" type="button">Next</button>
+    </div>
+  </section>
+  <footer>Independent portfolio research · Synthetic offline evidence only · Not affiliated with Meta or any platform. Use the arrow keys to navigate. Print this page to save a PDF handout.</footer>
+</main>
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const count = document.getElementById('count');
+  const progress = document.getElementById('progress');
+  let current = 0;
+  function show(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => slide.classList.toggle('active', i === current));
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    count.textContent = 'Slide ' + (current + 1) + ' of ' + slides.length + ' · 5 minutes';
+    progress.style.width = (((current + 1) / slides.length) * 100) + '%';
+  }
+  prev.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
