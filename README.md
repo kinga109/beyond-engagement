@@ -7,7 +7,7 @@
 
 ## Start here
 
-- **[Live project website](https://beyond-engagement-site.vercel.app/)** — project summary and fictional interactive demo.
+- **[Live project website](https://beyond-engagement-site.vercel.app/)** — project summary and fictional interactive demo.\n- **[Five-minute interview briefing](https://beyond-engagement-site.vercel.app/presentation.html)** — a concise presentation for interviews, research conversations and community introductions.
 - **[Consolidated research report](research/RESEARCH_REPORT.md)** — research question, methods, findings and limitations.
 - **[Project overview](research/PROJECT_OVERVIEW.md)** — problem framing, design principles and technical approach.
 - **[Claims and limitations](research/CLAIMS_AND_LIMITATIONS.md)** — what the evidence supports and what it does not.
